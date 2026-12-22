@@ -1,0 +1,39 @@
+# Git & IDE
+.git
+.gitignore
+.gitattributes
+.vscode
+.idea
+
+# Environment & secrets
+.env
+.env.*
+env
+
+# Dependencies (diinstall ulang di dalam Docker)
+vendor
+node_modules
+
+# Tests & docs
+tests
+phpunit.xml
+phpunit.dist.xml
+CARA_INSTALL.md
+README.md
+LICENSE
+builds
+
+# Local runtime / writable temporary files
+writable/cache/*
+!writable/cache/index.html
+writable/debugbar/*
+!writable/debugbar/index.html
+writable/logs/*
+!writable/logs/index.html
+writable/session/*
+!writable/session/index.html
+writable/uploads/*
+!writable/uploads/index.html
+*.log
+*.bak
+*.sql.gz

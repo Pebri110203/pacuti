@@ -1,0 +1,20 @@
+# Nonaktifkan directory listing
+Options -Indexes
+
+# Lindungi file konfigurasi & root agar tidak bisa diakses langsung via HTTP
+<FilesMatch "(^\.|^(composer\.(json|lock)|spark|builds|env|preload\.php|phpunit\.dist\.xml|CARA_INSTALL\.md|README\.md|LICENSE)$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Blokir akses langsung ke direktori internal aplikasi
+    RewriteRule ^(app|database|tests|vendor|writable)(/.*)?$ - [F,L]
+
+    # Jika request sudah menuju public/, serahkan ke public/.htaccess
+    RewriteRule ^public(/.*)?$ - [L]
+
+    # Arahkan semua request lainnya ke folder public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
